@@ -1,0 +1,28 @@
+<h2>Add New User</h2>
+
+<form action="/add" method="POST">
+  <input type="text" name="name" placeholder="Enter name" required />
+  <br><br>
+
+  <input type="email" name="email" placeholder="Enter email" required />
+  <br><br>
+
+  <button type="submit">Add User</button>
+</form>
+
+<hr />
+
+<h2>Users List</h2>
+
+{{#if users.length}}
+  <ul>
+    {{#each users}}
+      <li>
+        {{this.name}} ({{this.email}})
+        <a href="/delete/{{this.id}}">❌</a>
+      </li>
+    {{/each}}
+  </ul>
+{{else}}
+  <p>No users found</p>
+{{/if}}
